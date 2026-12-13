@@ -69,8 +69,8 @@ function make(i, o = {}) {
 export const DEMO_PERSONAS = [
   { uid: 'demo-0', label: '재학생 · 뷰티 마케터' },
   { uid: 'demo-1', label: '졸업생 · 식품 브랜드매니저' },
-  { uid: 'demo-2', label: '학술회 참가자 · 교수' },
-  { uid: 'demo-13', label: '학부생 · 입학 관심' }
+  { uid: 'demo-6', label: '졸업생 · 디자인 디렉터' },
+  { uid: 'demo-4', label: '졸업생 · 투자심사역' }
 ];
 const FIXED = [
   { type: 'student', year: 2025, industry: 'beauty', fn: ['mkt', 'content'], org: '노바스킨', title: '그로스 마케터', offer: ['content', 'perf', 'admit'], need: ['channel', 'invest', 'mentor'], career: ['람다커머스 · 마케팅 매니저 · 2019–2024'], intro: '스킨케어 브랜드를 키우고 있어요.' },
@@ -88,8 +88,10 @@ const FIXED = [
   { type: 'grad', year: 2008, industry: 'etc', fn: ['edu', 'brand'], org: '한빛컨설팅', title: '연구소장', offer: ['data', 'mentor'], offerEtc: '공동 연구', need: ['partner', 'data'], intro: '현장 사례로 연구합니다.' },
   { type: 'conf', stage: 'ugrad', admit: 'yes', industry: 'beauty', fn: ['mkt', 'brand'], org: '○○대학교', title: '경영학과 4학년', years: 'none', career: [], offer: ['content'], need: ['admit', 'hiring', 'mentor'], intro: '뷰티 브랜드 마케터를 꿈꾸는 학부생입니다.' }
 ];
+// 첫 화면 예시 지도에는 동문(졸업생·재학생)만 둡니다. 학술회 참가자도 같은 순서로 만들되 빼서,
+// 나머지 사람들은 예전과 같게 두고 88명이 될 때까지 뒤에 더 만듭니다.
 export const DEMO_MEMBERS = (() => {
-  const out = FIXED.map((o, i) => make(i, o));
-  for (let i = FIXED.length; i < 88; i++) out.push(make(i));
+  const out = [];
+  for (let i = 0; out.length < 88; i++) { const u = make(i, FIXED[i] || {}); if (u.type !== 'conf') out.push(u); }
   return out;
 })();

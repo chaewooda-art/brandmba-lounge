@@ -25,6 +25,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # 새로고침만 해도 새 버전이 보이게: 스크립트·스타일 주소 뒤에 버전(커밋 앞 7자리)을 붙임
+      - name: 캐시 피하기
+        run: |
+          v=${GITHUB_SHA::7}
+          sed -i -E "s#(from '\./[A-Za-z0-9_-]+\.js)'#\1?v=$v'#g" public/js/*.js
+          sed -i -E "s#src=\"js/app\.js\"#src=\"js/app.js?v=$v\"#; s#href=\"styles\.css\"#href=\"styles.css?v=$v\"#" public/index.html
+          grep -c "?v=$v" public/index.html public/js/app.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
